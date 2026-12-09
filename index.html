@@ -1,1040 +1,213 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name='impact-site-verification' value='823171f2-d471-4c99-95d5-e3e27491c79c'>
-<title>OrbitoLabs — AI Domain Name Generator</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TokenMind – One key, every model, the right model for each prompt</title>
+<meta name="claude:search" content="Landing page for TokenMind, a fictional AI gateway and model marketplace. It has a live demo that routes a prompt to a cheap, balanced or frontier model and shows the saving, plus a code snippet, a model catalog, budget controls and pricing. Similar in spirit to LLM gateways and model routers.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --bg:#f7f5f0;
-  --paper:#fffdf9;
-  --ink:#111111;
-  --muted:#6b6b64;
-  --line:#e1ddd2;
-  --accent:#ff4d2e;
-  --accent-ink:#fff;
-  --radius:2px;
-}
-html{scroll-behavior:smooth}
-body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;-webkit-font-smoothing:antialiased}
-::selection{background:var(--accent);color:#fff}
-
-/* ===== NAV ===== */
-nav{display:flex;justify-content:space-between;align-items:center;padding:0 40px;height:64px;
-  background:var(--bg);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:100}
-.logo{font-family:'Space Grotesk',sans-serif;font-size:19px;font-weight:700;letter-spacing:-.02em;color:var(--ink);display:flex;align-items:center;gap:8px}
-.logo-dot{width:7px;height:7px;background:var(--accent);border-radius:50%;display:inline-block}
-.nav-logo-btn{
-  display:inline-flex;align-items:center;gap:9px;
-  background:transparent;color:var(--ink);
-  border:1px solid var(--ink);border-radius:0;
-  padding:9px 18px;text-decoration:none;
-  font-family:'Inter',sans-serif;
-  font-size:12px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;
-  transition:background .15s,color .15s;
-}
-.nav-logo-btn:hover{background:var(--ink);color:var(--bg)}
-.nav-logo-sub{display:none}
-@media(max-width:520px){nav{padding:0 20px}.nav-logo-btn span:last-child{display:none}}
-
-/* ===== HERO ===== */
-.hero{position:relative;max-width:760px;margin:0 auto;padding:110px 24px 56px;text-align:center}
-.hero-tag{display:inline-flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500;
-  color:var(--muted);letter-spacing:.08em;text-transform:uppercase;
-  border:1px solid var(--line);border-radius:20px;
-  padding:6px 16px;margin-bottom:28px}
-.hero-tag .dot{width:6px;height:6px;background:var(--accent);border-radius:50%}
-h1{font-family:'Space Grotesk',sans-serif;font-size:64px;font-weight:700;letter-spacing:-.03em;
-  line-height:1.02;color:var(--ink);margin-bottom:20px}
-h1 em{font-style:normal;color:var(--accent)}
-.hero-sub{font-size:17px;color:var(--muted);font-weight:400;line-height:1.6;
-  margin-bottom:40px;max-width:480px;margin-left:auto;margin-right:auto}
-@media(max-width:640px){h1{font-size:38px}.hero{padding:64px 20px 40px}.hero-sub{font-size:15px}}
-
-.cta-row{display:flex;flex-direction:column;align-items:center;gap:16px}
-.cta-btn-group{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
-.cta-main{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--bg);border:none;border-radius:2px;padding:16px 36px;font-size:14px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;font-family:'Inter',sans-serif;cursor:pointer;transition:background .15s}
-.cta-main:hover{background:var(--accent)}
-.cta-secondary{display:inline-flex;align-items:center;gap:10px;background:transparent;color:var(--ink);border:1px solid var(--ink);border-radius:2px;padding:16px 32px;font-size:14px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;font-family:'Inter',sans-serif;cursor:pointer;transition:all .15s}
-.cta-secondary:hover{background:var(--ink);color:var(--bg)}
-@media(max-width:480px){.cta-btn-group{flex-direction:column;width:100%}.cta-main,.cta-secondary{width:100%;justify-content:center}}
-.tm-check-btn{
-  display:inline-flex;align-items:center;gap:6px;
-  font-size:12px;font-weight:700;color:var(--ink);
-  text-decoration:underline;text-decoration-color:var(--ink);text-underline-offset:3px;
-  font-family:'Inter',sans-serif;transition:color .15s;
-}
-.tm-check-btn:hover{color:var(--accent);text-decoration-color:var(--accent)}
-
-/* ===== STATS ===== */
-.stats{display:flex;justify-content:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
-  max-width:760px;margin:0 auto 80px}
-.stat{flex:1;text-align:center;padding:22px 12px;border-right:1px solid var(--line)}
-.stat:last-child{border-right:none}
-.stat-n{font-family:'Space Grotesk',sans-serif;font-size:24px;font-weight:700;color:var(--ink);letter-spacing:-.02em}
-.stat-l{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);margin-top:4px;letter-spacing:.04em;text-transform:uppercase}
-
-/* ===== HOW ===== */
-.how{max-width:920px;margin:0 auto 90px;padding:0 24px}
-.how-eyebrow{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:28px;text-align:center}
-.how-grid{display:grid;grid-template-columns:repeat(3,1fr)}
-.how-card{border-top:1px solid var(--ink);padding:20px 22px 0;position:relative}
-.how-card:not(:first-child){border-left:1px solid var(--line)}
-.how-num{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--accent);letter-spacing:.05em;margin-bottom:14px}
-.how-h{font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:600;color:var(--ink);margin-bottom:8px;letter-spacing:-.01em}
-.how-p{font-size:13px;color:var(--muted);line-height:1.65}
-@media(max-width:640px){.how-grid{grid-template-columns:1fr;gap:0}.how-card:not(:first-child){border-left:none}.how-card{margin-bottom:24px}}
-
-/* ===== BRAND CLUSTER ===== */
-.brand-wrap{max-width:1080px;margin:0 auto 90px;padding:0 24px}
-.brand-section{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;border-top:1px solid var(--ink);padding-top:36px}
-.brand-copy-eyebrow{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500;color:var(--accent);letter-spacing:.08em;text-transform:uppercase;margin-bottom:18px;display:flex;align-items:center;gap:8px}
-.brand-copy-eyebrow .dot{width:6px;height:6px;background:var(--accent);border-radius:50%}
-.brand-copy h2{font-family:'Space Grotesk',sans-serif;font-size:36px;font-weight:700;letter-spacing:-.02em;line-height:1.12;color:var(--ink);margin-bottom:20px}
-.brand-copy-p{font-size:14px;color:var(--muted);line-height:1.7;max-width:380px}
-.brand-copy-p+.brand-copy-p{margin-top:10px}
-.brand-orbit{position:relative;aspect-ratio:1/1;max-width:460px;margin:0 auto;width:100%}
-.bo-node{position:absolute;background:var(--paper);border:1px solid var(--line);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:700;color:var(--ink);text-align:center;padding:6px}
-.bo-center{width:42%;height:42%;top:29%;left:29%;background:var(--ink);border-color:var(--ink);font-size:clamp(13px,2.6vw,17px);color:var(--bg);z-index:2}
-.bo-n1{width:23%;height:23%;top:0;left:38.5%;font-size:clamp(10px,1.8vw,13px)}
-.bo-n2{width:21%;height:21%;top:14%;left:8%;font-size:clamp(10px,1.6vw,12px)}
-.bo-n3{width:21%;height:21%;top:14%;left:70%;font-size:clamp(10px,1.6vw,12px)}
-.bo-n4{width:20%;height:20%;top:42%;left:0;font-size:clamp(10px,1.6vw,12px)}
-.bo-n5{width:20%;height:20%;top:42%;left:80%;font-size:clamp(10px,1.6vw,12px)}
-.bo-n6{width:21%;height:21%;top:70%;left:9%;font-size:clamp(10px,1.6vw,12px)}
-.bo-n7{width:23%;height:23%;top:74%;left:38%;font-size:clamp(9px,1.5vw,11px)}
-.bo-n8{width:20%;height:20%;top:70%;left:71%;font-size:clamp(10px,1.6vw,12px)}
-@media(max-width:760px){.brand-section{grid-template-columns:1fr;gap:36px}.brand-copy h2{font-size:28px}.brand-orbit{max-width:340px}}
-
-/* ===== MONKB ===== */
-.monkb-wrap{max-width:920px;margin:0 auto 90px;padding:0 24px}
-.monkb{background:var(--ink);border-radius:2px;padding:40px 40px;display:flex;align-items:center;justify-content:space-between;gap:30px}
-.ml{flex:1}
-.ml-tag{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:500;color:rgba(247,245,240,.45);text-transform:uppercase;letter-spacing:.1em;margin-bottom:12px}
-.ml-title{font-family:'Space Grotesk',sans-serif;font-size:28px;font-weight:700;color:var(--bg);letter-spacing:-.02em;line-height:1.15;margin-bottom:12px}
-.ml-title span{color:var(--accent)}
-.ml-desc{font-size:13px;color:rgba(247,245,240,.55);line-height:1.6;max-width:340px}
-.ml-btns{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
-.ml-cta{background:var(--accent);color:#fff;border-radius:2px;padding:11px 22px;font-size:12px;font-weight:600;text-decoration:none;font-family:'Inter',sans-serif;letter-spacing:.02em;text-transform:uppercase}
-.ml-ghost{background:transparent;color:var(--bg);border:1px solid rgba(247,245,240,.3);border-radius:2px;padding:11px 22px;font-size:12px;font-weight:600;text-decoration:none;font-family:'Inter',sans-serif;letter-spacing:.02em;text-transform:uppercase}
-.mr{text-align:center;flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:10px}
-.mr-emoji{font-size:0;width:56px;height:56px;border:1.5px solid rgba(247,245,240,.3);border-radius:50%;display:flex;align-items:center;justify-content:center}
-.mr-emoji::before{content:'M';font-family:'Space Grotesk',sans-serif;font-size:24px;font-weight:700;color:var(--bg)}
-.mr-name{font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:700;color:var(--bg);letter-spacing:-.01em}
-.mr-sub{font-family:'JetBrains Mono',monospace;font-size:9px;color:rgba(247,245,240,.4);margin-top:2px;text-transform:uppercase;letter-spacing:.05em}
-@media(max-width:640px){.monkb{flex-direction:column;padding:32px 26px;align-items:flex-start}.mr{align-self:center}.ml-title{font-size:22px}}
-
-footer{border-top:1px solid var(--line);padding:24px 40px;display:flex;justify-content:space-between;align-items:center;background:var(--bg);flex-wrap:wrap;gap:10px}
-.foot-logo{font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:700;color:var(--ink)}
-.foot-made{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted)}
-.foot-links{display:flex;gap:20px;flex-wrap:wrap}
-.foot-link{font-size:12px;color:var(--muted);text-decoration:none;transition:color .15s}
-.foot-link:hover{color:var(--ink)}
-@media(max-width:520px){footer{padding:18px 20px;justify-content:center;text-align:center}.how,.monkb-wrap{padding-left:18px;padding-right:18px}}
-
-/* ===== SMART FORM PAGE ===== */
-#formPage{display:none;position:fixed;inset:0;z-index:400;overflow-y:auto;background:var(--bg)}
-#formPage.open{display:block;animation:rp-in .3s ease}
-
-.fp-wrap{max-width:600px;margin:0 auto;padding:48px 24px 90px}
-.fp-back{display:inline-flex;align-items:center;gap:7px;background:transparent;border:1px solid var(--line);cursor:pointer;font-size:12px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;color:var(--ink);font-family:'Inter',sans-serif;padding:9px 16px;border-radius:2px;transition:all .15s;margin-bottom:40px}
-.fp-back:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-
-.fp-header{margin-bottom:40px}
-.fp-tag{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;display:flex;align-items:center;gap:8px;margin-bottom:16px}
-.fp-tag .dot{width:6px;height:6px;background:var(--accent);border-radius:50%}
-.fp-title{font-family:'Space Grotesk',sans-serif;font-size:36px;font-weight:700;letter-spacing:-.03em;color:var(--ink);line-height:1.08;margin-bottom:12px}
-.fp-title em{font-style:normal;color:var(--accent)}
-.fp-sub{font-size:13px;color:var(--muted);line-height:1.6}
-
-/* Form cards */
-.fp-card{background:var(--paper);border:1px solid var(--line);border-radius:2px;padding:22px 22px 18px;margin-bottom:14px;transition:border-color .15s}
-.fp-card:focus-within{border-color:var(--ink)}
-.fp-label{display:flex;align-items:center;gap:10px;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:500;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:12px}
-.fp-label-badge{border:1px solid var(--line);border-radius:2px;padding:2px 8px;font-size:9px;font-weight:600;color:var(--muted);font-family:'JetBrains Mono',monospace}
-.fp-label-opt{border:1px solid var(--line);border-radius:2px;padding:2px 8px;font-size:9px;font-weight:600;color:var(--accent);font-family:'JetBrains Mono',monospace}
-.fp-input{width:100%;border:none;outline:none;font-size:15px;font-family:'Inter',sans-serif;color:var(--ink);background:transparent;resize:none;line-height:1.5}
-.fp-input::placeholder{color:#b8b4a8}
-
-/* Industry chips */
-.ind-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
-.ind-chip{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:2px;font-size:12px;font-weight:500;background:transparent;border:1px solid var(--line);color:var(--ink);cursor:pointer;transition:all .15s;user-select:none}
-.ind-chip:hover{border-color:var(--ink)}
-.ind-chip.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-
-/* Size chips */
-.size-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
-.size-chip{display:flex;flex-direction:column;align-items:center;padding:11px 18px;border-radius:2px;font-size:12px;font-weight:600;background:transparent;border:1px solid var(--line);color:var(--ink);cursor:pointer;transition:all .15s;min-width:84px;text-align:center;user-select:none}
-.size-chip span{font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:400;color:var(--muted);margin-top:3px}
-.size-chip:hover{border-color:var(--ink)}
-.size-chip.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.size-chip.active span{color:rgba(247,245,240,.55)}
-
-.fp-submit-row{text-align:center;margin-top:8px}
-.fp-submit{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--bg);border:none;border-radius:2px;padding:14px 32px;font-size:13px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;font-family:'Inter',sans-serif;cursor:pointer;transition:background .15s}
-.fp-submit:hover{background:var(--accent)}
-.fp-hint{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);margin-top:14px;text-align:center}
-
-/* ===== LOADER ===== */
-.ai-loader{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:90px 20px;gap:26px}
-.ai-orb{width:48px;height:48px;border:2px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:orb-spin .8s linear infinite}
-@keyframes orb-spin{to{transform:rotate(360deg)}}
-.ai-loader-text{text-align:center}
-.ai-loader-title{font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:700;color:var(--ink);letter-spacing:-.01em;margin-bottom:6px}
-.ai-loader-sub{font-size:13px;color:var(--muted);margin-bottom:18px}
-.ai-words{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:400px}
-.ai-word{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500;padding:5px 13px;border-radius:2px;border:1px solid var(--line);color:var(--muted);animation:word-pop .4s ease both;opacity:0}
-@keyframes word-pop{to{opacity:1}}
-.ai-progress{width:200px;height:2px;background:var(--line);overflow:hidden;margin-top:4px}
-.ai-progress-bar{height:100%;width:0%;background:var(--accent);animation:progress-fill 4s ease-in-out infinite}
-@keyframes progress-fill{0%{width:0%}80%{width:88%}100%{width:92%}}
-
-/* ===== DOMAIN SEARCH PAGE ===== */
-#domainSearchPage{display:none;position:fixed;inset:0;z-index:450;overflow-y:auto;background:var(--bg)}
-#domainSearchPage.open{display:block;animation:rp-in .3s ease}
-.ds-wrap{max-width:600px;margin:0 auto;padding:48px 24px 90px}
-.ds-header{margin-bottom:36px}
-.ds-tag{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;display:flex;align-items:center;gap:8px;margin-bottom:16px}
-.ds-tag .dot{width:6px;height:6px;background:var(--accent);border-radius:50%}
-.ds-title{font-family:'Space Grotesk',sans-serif;font-size:36px;font-weight:700;letter-spacing:-.03em;color:var(--ink);line-height:1.08;margin-bottom:12px}
-.ds-title em{font-style:normal;color:var(--accent)}
-.ds-sub{font-size:13px;color:var(--muted);line-height:1.6}
-.ds-searchcard{background:var(--paper);border:1px solid var(--line);border-radius:2px;padding:6px;display:flex;gap:8px;margin-bottom:24px;transition:border-color .15s}
-.ds-searchcard:focus-within{border-color:var(--ink)}
-.ds-input{flex:1;border:none;outline:none;font-size:16px;font-family:'Space Grotesk',sans-serif;font-weight:600;color:var(--ink);background:transparent;padding:14px 14px}
-.ds-input::placeholder{color:#b8b4a8;font-weight:400}
-.ds-check-btn{background:var(--ink);color:var(--bg);border:none;border-radius:2px;padding:0 26px;font-size:13px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;font-family:'Inter',sans-serif;cursor:pointer;transition:background .15s;white-space:nowrap}
-.ds-check-btn:hover{background:var(--accent)}
-.ds-tld-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:32px}
-.ds-tld-chip{padding:7px 14px;border-radius:2px;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500;background:transparent;border:1px solid var(--line);color:var(--ink);cursor:pointer;transition:all .15s;user-select:none}
-.ds-tld-chip:hover{border-color:var(--ink)}
-.ds-tld-chip.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.ds-results{display:flex;flex-direction:column;gap:1px;border:1px solid var(--line)}
-.ds-result-row{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;background:var(--paper);gap:14px}
-.ds-result-domain{font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:700;color:var(--ink);letter-spacing:-.01em}
-.ds-result-status{display:flex;align-items:center;gap:14px;flex-shrink:0}
-.ds-status-pill{display:flex;align-items:center;gap:7px;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
-.ds-status-dot{width:7px;height:7px;border-radius:50%}
-.ds-status-pill.av .ds-status-dot{background:#1a7a4c}
-.ds-status-pill.av{color:#1a7a4c}
-.ds-status-pill.un .ds-status-dot{background:#c23b2e}
-.ds-status-pill.un{color:#c23b2e}
-.ds-result-buy{background:var(--accent);color:#fff;border:none;border-radius:2px;padding:9px 18px;font-size:11px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;text-decoration:none;font-family:'Inter',sans-serif;transition:opacity .15s;flex-shrink:0}
-.ds-result-buy:hover{opacity:.85}
-.ds-empty{text-align:center;padding:50px 20px;color:var(--muted);font-size:13px;border:1px dashed var(--line)}
-@media(max-width:480px){.ds-result-row{flex-wrap:wrap}.ds-searchcard{flex-direction:column}.ds-check-btn{padding:14px 0}}
-
-/* ===== RESULTS PAGE ===== */
-#resultsPage{display:none;position:fixed;inset:0;z-index:500;overflow-y:auto;background:var(--bg)}
-#resultsPage.open{display:block;animation:rp-in .3s ease}
-@keyframes rp-in{from{opacity:0}to{opacity:1}}
-.rp-nav{display:flex;align-items:center;justify-content:space-between;padding:0 24px;height:64px;background:var(--bg);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10;gap:12px}
-.rp-back{display:flex;align-items:center;gap:7px;background:transparent;border:1px solid var(--line);cursor:pointer;font-size:12px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;color:var(--ink);font-family:'Inter',sans-serif;padding:9px 16px;border-radius:2px;transition:all .15s;flex-shrink:0}
-.rp-back:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.rp-title{font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:600;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;text-align:center}
-.rp-count{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500;color:var(--muted);border:1px solid var(--line);padding:6px 14px;border-radius:2px;flex-shrink:0}
-
-.rp-saved-wrap{max-width:1100px;margin:24px auto 0;padding:0 24px}
-.rp-saved-box{background:var(--paper);border-radius:2px;padding:16px 20px;border:1px solid var(--ink);display:none}
-.rp-saved-box.show{display:block}
-.rp-saved-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
-.rp-saved-hd-left{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;color:var(--ink);text-transform:uppercase;letter-spacing:.06em;display:flex;align-items:center;gap:8px}
-.saved-cnt{background:var(--accent);color:#fff;border-radius:10px;padding:2px 8px;font-size:10px;font-weight:700;font-family:'JetBrains Mono',monospace}
-.rp-saved-btns{display:flex;gap:8px;align-items:center}
-.rp-saved-copy{background:none;border:1px solid var(--line);border-radius:2px;cursor:pointer;font-size:11px;font-weight:600;color:var(--ink);padding:5px 12px;font-family:'Inter',sans-serif;transition:all .15s}
-.rp-saved-copy:hover{border-color:var(--ink)}
-.rp-saved-clear{background:none;border:1px solid var(--line);border-radius:2px;cursor:pointer;font-size:11px;font-weight:600;color:var(--muted);padding:5px 12px;font-family:'Inter',sans-serif}
-.rp-saved-clear:hover{color:var(--accent);border-color:var(--accent)}
-.rp-saved-list{display:flex;flex-wrap:wrap;gap:7px}
-.rp-saved-pill{display:flex;align-items:center;gap:6px;background:var(--bg);border:1px solid var(--line);border-radius:2px;padding:6px 12px;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500;color:var(--ink)}
-.rp-saved-pill button{background:none;border:none;cursor:pointer;font-size:15px;color:var(--muted);line-height:1;padding:0}
-.rp-saved-pill button:hover{color:var(--accent)}
-
-.rp-grid-wrap{max-width:1100px;margin:24px auto 60px;padding:0 24px}
-.rp-res-label{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500;color:var(--muted);letter-spacing:.06em;margin-bottom:20px;text-align:center;text-transform:uppercase}
-
-.logo-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
-@media(max-width:1100px){.logo-grid{grid-template-columns:repeat(4,1fr)}}
-@media(max-width:800px){.logo-grid{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:520px){.logo-grid{grid-template-columns:repeat(2,1fr)}}
-
-.lc{position:relative;overflow:hidden;aspect-ratio:1/1;cursor:pointer;animation:cardIn .35s ease both;background:var(--paper)}
-@keyframes cardIn{from{opacity:0}to{opacity:1}}
-.lc-name{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:16px 14px;text-align:center;line-height:1.15;word-break:break-word;font-size:clamp(12px,2.1vw,17px);font-weight:700;letter-spacing:-.01em;z-index:1;font-family:'Space Grotesk',sans-serif}
-.lc-top-badge{position:absolute;top:9px;left:9px;z-index:3;font-family:'JetBrains Mono',monospace;font-size:8px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);border:1px solid currentColor;border-radius:2px;padding:2px 6px}
-.lc-avail{position:absolute;top:11px;right:11px;z-index:3;width:7px;height:7px;border-radius:50%}
-.lc-avail.av{background:#1a7a4c}
-.lc-avail.un{background:#c23b2e}
-.lc-like{position:absolute;bottom:10px;right:10px;z-index:5;width:28px;height:28px;border-radius:50%;background:transparent;border:1px solid currentColor;display:flex;align-items:center;justify-content:center;font-size:13px;cursor:pointer;transition:all .15s;color:inherit;opacity:.55}
-.lc-like:hover{opacity:1}
-.lc-like.liked{background:var(--accent);border-color:var(--accent);color:#fff;opacity:1}
-.lc-overlay{position:absolute;inset:0;z-index:4;background:rgba(17,17,17,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;opacity:0;pointer-events:none;transition:opacity .15s}
-.lc.active .lc-overlay{opacity:1;pointer-events:auto}
-.lov-buy,.lov-chk{display:block;width:118px;font-size:11px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;padding:9px 0;border-radius:2px;text-decoration:none;text-align:center;font-family:'Inter',sans-serif;cursor:pointer;transition:opacity .12s}
-.lov-buy{background:var(--accent);color:#fff}
-.lov-buy:hover{opacity:.85}
-.lov-chk{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4)}
-.lov-chk:hover{border-color:#fff}
-
-/* flat 2-tone card system: ink / paper / accent rotation, no gradients */
-.cs-0{background:var(--ink)}.cs-0 .lc-name{color:var(--bg)}
-.cs-1{background:var(--paper)}.cs-1 .lc-name{color:var(--ink)}
-.cs-2{background:var(--accent)}.cs-2 .lc-name{color:#fff}
-.cs-3{background:var(--paper)}.cs-3 .lc-name{color:var(--ink)}
-.cs-4{background:#e8e4d8}.cs-4 .lc-name{color:var(--ink)}
-.cs-5{background:var(--ink)}.cs-5 .lc-name{color:var(--bg)}
-.cs-6{background:var(--paper)}.cs-6 .lc-name{color:var(--ink)}
-.cs-7{background:#e8e4d8}.cs-7 .lc-name{color:var(--ink)}
-.cs-8{background:var(--ink)}.cs-8 .lc-name{color:var(--bg)}
-.cs-9{background:var(--paper)}.cs-9 .lc-name{color:var(--ink)}
-.cs-10{background:#e8e4d8}.cs-10 .lc-name{color:var(--ink)}
-.cs-11{background:var(--accent)}.cs-11 .lc-name{color:#fff}
-.cs-12{background:var(--paper)}.cs-12 .lc-name{color:var(--ink)}
-.cs-13{background:var(--ink)}.cs-13 .lc-name{color:var(--bg)}
-.cs-14{background:#e8e4d8}.cs-14 .lc-name{color:var(--ink)}
-
-.copy-toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);font-size:12px;font-weight:600;padding:11px 22px;border-radius:2px;z-index:9999;opacity:0;transition:all .25s ease;pointer-events:none;font-family:'Inter',sans-serif}
-.copy-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-
-.rp-loadmore{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:36px 20px;gap:14px;grid-column:1/-1}
-.rp-loadmore .ai-orb{width:30px;height:30px}
-.rp-loadmore-text{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
-.rp-done-text{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;text-align:center;padding:30px 20px;grid-column:1/-1}
-
-@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}}
+:root{--bg:#ffffff;--surface:#fafafa;--ink:#0a0a0a;--mute:#6b6b70;--line:#e4e4e7;--brand:#3350f0;--brand-ink:#ffffff;--good:#0a8f66;--warn:#c77a00;--code:#0a0a0a;--code-ink:#e4e4e7;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#09090b;--surface:#111113;--ink:#fafafa;--mute:#a1a1aa;--line:#27272a;--brand:#4f6bff;--brand-ink:#ffffff;--good:#3ddba5;--warn:#f0b24a;--code:#000000;--code-ink:#e4e4e7;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#09090b;--surface:#111113;--ink:#fafafa;--mute:#a1a1aa;--line:#27272a;--brand:#4f6bff;--brand-ink:#ffffff;--good:#3ddba5;--warn:#f0b24a;--code:#000000;--code-ink:#e4e4e7;color-scheme:dark}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Figtree,system-ui,sans-serif}
+h1,h2,h3{font-family:'Bricolage Grotesque',Figtree,system-ui,sans-serif;line-height:1.08;margin:0;letter-spacing:-.02em}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+nav{display:flex;align-items:center;justify-content:space-between;padding:20px 0}
+.logo{font:800 22px 'Bricolage Grotesque',sans-serif;text-decoration:none;display:flex;gap:8px;align-items:center}
+.logo i{width:22px;height:22px;border-radius:7px 7px 7px 2px;background:var(--brand);display:inline-block}
+nav .links{display:flex;gap:22px;align-items:center;font-size:15px}
+nav .links a{text-decoration:none;color:var(--mute)}
+.btn{display:inline-block;padding:11px 20px;border-radius:10px;font-weight:600;text-decoration:none;border:1.5px solid var(--ink);color:var(--ink);background:transparent;cursor:pointer;font-size:16px;font-family:inherit}
+.btn.main{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.btn:focus-visible,button:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.hero{padding:44px 0 56px;display:grid;grid-template-columns:1fr 1.05fr;gap:40px;align-items:start}
+.hero h1{font-size:clamp(38px,5.6vw,64px);font-weight:800}
+.hero p.lead{color:var(--mute);font-size:19px;max-width:30em;margin:20px 0 28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.demo{background:var(--surface);border:1.5px solid var(--line);border-radius:18px;padding:20px}
+.demo h2{font-size:20px;margin-bottom:4px}
+.demo small{color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 10px}
+.chip{border:1.5px solid var(--line);background:transparent;color:var(--ink);padding:6px 12px;border-radius:99px;font:500 14px Figtree,sans-serif;cursor:pointer}
+.chip:hover{border-color:var(--brand)}
+textarea{width:100%;min-height:78px;resize:vertical;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:10px 12px;font:400 15px/1.5 Figtree,sans-serif}
+.meter{height:10px;border-radius:99px;background:var(--line);margin:18px 0 6px;overflow:hidden}
+.meter span{display:block;height:100%;width:10%;background:var(--brand);border-radius:99px;transition:width .35s}
+.route{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.box{border:1.5px solid var(--line);border-radius:12px;padding:12px 14px}
+.box b{display:block;font:700 22px 'Bricolage Grotesque',sans-serif}
+.box span{color:var(--mute);font-size:14px}
+.save{color:var(--good)}
+section{padding:56px 0}
+section>.wrap>h2{font-size:clamp(28px,3.8vw,42px);max-width:18em}
+section>.wrap>p.sub{color:var(--mute);max-width:36em;margin:14px 0 30px}
+pre{background:var(--code);color:var(--code-ink);border-radius:14px;padding:18px 20px;overflow-x:auto;font:14px/1.65 ui-monospace,Menlo,Consolas,monospace;margin:0}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
+.table-scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:560px;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;overflow:hidden}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);font-size:15px}
+th{color:var(--mute);font-weight:600}
+tr:last-child td{border-bottom:0}
+.ok{color:var(--good);font-weight:600}.dg{color:var(--warn);font-weight:600}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;min-width:110px}
+.bar i{display:block;height:100%;background:var(--brand)}
+.bar i.hot{background:var(--warn)}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.plan{background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:22px}
+.plan.pick{border-color:var(--brand);border-width:2px}
+.plan h3{font-size:22px}.plan .price{font:800 34px 'Bricolage Grotesque',sans-serif;margin:8px 0}
+.plan ul{padding-left:18px;color:var(--mute);margin:12px 0 0}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{font-weight:600;cursor:pointer}
+details p{color:var(--mute);margin:8px 0 0;max-width:42em}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--mute);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media (max-width:820px){.hero,.split,.plans{grid-template-columns:1fr}nav .links a.hide{display:none}}
+@media (prefers-reduced-motion:reduce){.meter span{transition:none}}
 </style>
 </head>
 <body>
-
-<!-- HOME PAGE -->
-<div id="homePage">
-
+<div class="wrap">
 <nav>
-  <div class="logo"><span class="logo-dot"></span>ORBITOLABS</div>
-  <a href="https://www.design.com" target="_blank" class="nav-logo-btn">
-    <span class="nav-logo-text">Logo Design</span>
-    <span class="nav-logo-sub">design.com</span>
-  </a>
+  <a class="logo" href="#top"><i></i>TokenMind</a>
+  <div class="links"><a class="hide" href="#models">Models</a><a class="hide" href="#control">Budgets</a><a class="hide" href="#pricing">Pricing</a><a class="btn main" href="#start">Get a key</a></div>
 </nav>
 
-<div class="hero">
-  <div class="hero-tag"><span class="dot"></span> OrbitoLabs AI · World's Favourite</div>
-  <h1>Find <em>Brand</em> Names</h1>
-  <p class="hero-sub">Describe your business in any language — OrbitoLabs AI generates creative domain names in seconds</p>
-  <div class="cta-row">
-    <div class="cta-btn-group">
-      <button onclick="openForm()" class="cta-main">Find Brand Name</button>
-      <button onclick="openDomainSearch()" class="cta-secondary">Domain Search</button>
-    </div>
-    <a href="https://www.legaldocs.co.in/trademark-search" target="_blank" class="tm-check-btn">Check Trademark →</a>
+<div class="hero" id="top">
+  <div>
+    <h1>One key. Every model. The right one for each prompt.</h1>
+    <p class="lead">TokenMind puts hundreds of models behind a single OpenAI-compatible API, sends each request to the cheapest model that can handle it, and stops spend before it passes the cap you set.</p>
+    <div class="cta"><a class="btn main" href="#start">Get a free key</a><a class="btn" href="#selfhost">Self-host it</a></div>
   </div>
-</div>
-
-<div class="stats">
-  <div class="stat"><div class="stat-n">50K+</div><div class="stat-l">Domains Generated</div></div>
-  <div class="stat"><div class="stat-n">&lt;5s</div><div class="stat-l">Generation Time</div></div>
-</div>
-
-<div class="how" id="how">
-  <div class="how-eyebrow">How it works</div>
-  <div class="how-grid">
-    <div class="how-card">
-      <div class="how-num">01 — DESCRIBE</div>
-      <div class="how-h">Describe your business</div>
-      <div class="how-p">Type your business idea — more detail means better names.</div>
-    </div>
-    <div class="how-card">
-      <div class="how-num">02 — GENERATE</div>
-      <div class="how-h">OrbitoLabs generates names</div>
-      <div class="how-p">OrbitoLabs AI instantly generates creative, brandable domain names.</div>
-    </div>
-    <div class="how-card">
-      <div class="how-num">03 — LAUNCH</div>
-      <div class="how-h">Save, buy & launch</div>
-      <div class="how-p">Heart favourites, check availability, buy instantly.</div>
+  <div class="demo" aria-live="polite">
+    <h2>Try the router</h2>
+    <small>Pick a prompt or type your own. Prices shown are illustrative.</small>
+    <div class="chips" id="chips"></div>
+    <textarea id="prompt" aria-label="Your prompt">Summarize this email thread in three bullet points.</textarea>
+    <div class="meter" aria-hidden="true"><span id="m"></span></div>
+    <small id="why"></small>
+    <div class="route">
+      <div class="box"><span>Routed to</span><b id="tier"></b><span id="cost"></span></div>
+      <div class="box"><span>Always using the frontier model</span><b id="flag"></b><span class="save" id="save"></span></div>
     </div>
   </div>
 </div>
-
-<div class="brand-wrap">
-  <div class="brand-section">
-    <div class="brand-copy">
-      <div class="brand-copy-eyebrow"><span class="dot"></span>Why a name matters</div>
-      <h2>Build a brand<br>people remember</h2>
-      <p class="brand-copy-p">Traditional names are crowded and expensive.</p>
-      <p class="brand-copy-p">A branded name gives your startup a unique identity that feels modern, memorable, and professional — just like the names you already recognise.</p>
-    </div>
-    <div class="brand-orbit">
-      <div class="bo-node bo-center">Nike</div>
-      <div class="bo-node bo-n1">Spotify</div>
-      <div class="bo-node bo-n2">Dropbox</div>
-      <div class="bo-node bo-n3">Slack</div>
-      <div class="bo-node bo-n4">Stripe</div>
-      <div class="bo-node bo-n5">Uber</div>
-      <div class="bo-node bo-n6">Notion</div>
-      <div class="bo-node bo-n7">Zoho</div>
-      <div class="bo-node bo-n8">Airbnb</div>
-    </div>
-  </div>
 </div>
 
-<div class="monkb-wrap">
-  <div class="monkb">
-    <div class="ml">
-      <div class="ml-tag">Powered by OrbitoLabs</div>
-      <div class="ml-title">Sell more on Instagram<br>with <span>MONKB</span></div>
-      <div class="ml-desc">Link in Bio + Auto DM + Order Management — everything an Instagram seller needs.</div>
-      <div class="ml-btns">
-        <a href="#" class="ml-cta">Try MONKB Free</a>
-        <a href="#" class="ml-ghost">Learn More →</a>
-      </div>
-    </div>
-    <div class="mr">
-      <div class="mr-emoji"></div>
-      <div>
-        <div class="mr-name">MONKB</div>
-        <div class="mr-sub">by OrbitoLabs</div>
-      </div>
-    </div>
-  </div>
-</div>
+<section id="start"><div class="wrap">
+  <h2>Change one line. Keep your code.</h2>
+  <p class="sub">Point any OpenAI SDK at TokenMind. Use a model name to pin a model, or <code>auto</code> to let the router choose.</p>
+  <div class="split">
+    <pre>from openai import OpenAI
 
-<footer>
-  <div class="foot-logo">OrbitoLabs.ai</div>
-  <div class="foot-made">Made in Silicon Valley</div>
-  <div class="foot-links">
-    <a class="foot-link" href="#">Privacy</a>
-    <a class="foot-link" href="#">Terms</a>
-  </div>
-</footer>
-</div>
+client = OpenAI(
+    base_url="https://api.tokenmind.dev/v1",
+    api_key="tm-...",
+)
 
-<!-- SMART FORM PAGE -->
-<div id="formPage">
-  <div class="fp-wrap">
-    <button class="fp-back" onclick="closeForm()">← Back</button>
-    <div class="fp-header">
-      <div class="fp-tag"><span class="dot"></span>Smart Generator</div>
-      <div class="fp-title">Tell us about your<br><em>brand</em></div>
-      <div class="fp-sub">The more you tell us, the better the names — even one field is enough</div>
-    </div>
-
-    <!-- Business Name Ideas -->
-    <div class="fp-card">
-      <div class="fp-label">
-        Business Name Ideas
-        <span class="fp-label-badge">Optional</span>
-      </div>
-      <input id="fp-names" class="fp-input" type="text" placeholder="e.g. SpiceRoute, FoodieHub, ZestyBite (3 ideas)">
-    </div>
-
-    <!-- Business Description -->
-    <div class="fp-card">
-      <div class="fp-label">
-        Business Description
-        <span class="fp-label-badge">Optional</span>
-      </div>
-      <textarea id="fp-desc" class="fp-input" rows="2" placeholder="e.g. An online restaurant in Mumbai that delivers home-style food"></textarea>
-    </div>
-
-    <!-- Industry -->
-    <div class="fp-card">
-      <div class="fp-label">
-        Industry
-        <span class="fp-label-opt">Optional</span>
-      </div>
-      <div class="ind-chips">
-        <div class="ind-chip" onclick="toggleChip(this,'ind')">Food &amp; Restaurant</div>
-        <div class="ind-chip" onclick="toggleChip(this,'ind')">Fashion &amp; Clothing</div>
-        <div class="ind-chip" onclick="toggleChip(this,'ind')">Tech &amp; SaaS</div>
-        <div class="ind-chip" onclick="toggleChip(this,'ind')">Health &amp; Wellness</div>
-        <div class="ind-chip" onclick="toggleChip(this,'ind')">Education</div>
-        <div class="ind-chip" onclick="toggleChip(this,'ind')">Finance</div>
-        <div class="ind-chip" onclick="toggleChip(this,'ind')">Real Estate</div>
-        <div class="ind-chip" onclick="toggleChip(this,'ind')">Travel</div>
-        <div class="ind-chip" onclick="toggleChip(this,'ind')">Creative &amp; Design</div>
-        <div class="ind-chip" onclick="toggleChip(this,'ind')">E-commerce</div>
-        <div class="ind-chip" onclick="toggleChip(this,'ind')">Fitness</div>
-        <div class="ind-chip" onclick="toggleChip(this,'ind')">Pets</div>
-      </div>
-    </div>
-
-    <!-- Domain Length -->
-    <div class="fp-card">
-      <div class="fp-label">
-        Domain Length
-        <span class="fp-label-opt">Optional</span>
-      </div>
-      <div class="size-chips">
-        <div class="size-chip" onclick="toggleChip(this,'size')">Short<span>4–6 chars</span></div>
-        <div class="size-chip" onclick="toggleChip(this,'size')">Medium<span>7–10 chars</span></div>
-        <div class="size-chip" onclick="toggleChip(this,'size')">Any<span>No limit</span></div>
-      </div>
-    </div>
-
-    <div class="fp-submit-row">
-      <button onclick="formGo()" class="fp-submit">Generate Names</button>
-      <div class="fp-hint">Fill in at least one field to get names</div>
+client.chat.completions.create(
+    model="auto",  # or "provider/model-name"
+    messages=[{"role": "user", "content": "Hi"}],
+)</pre>
+    <div>
+      <h3>Fallbacks are on by default</h3>
+      <p style="color:var(--mute)">If a provider is slow or down, the request moves to the next healthy one. Your app sees one response, and your bill shows which model actually answered.</p>
     </div>
   </div>
-</div>
+</div></section>
 
-<!-- DOMAIN SEARCH PAGE -->
-<div id="domainSearchPage">
-  <div class="ds-wrap">
-    <button class="fp-back" onclick="closeDomainSearch()">← Back</button>
-    <div class="ds-header">
-      <div class="ds-tag"><span class="dot"></span>Domain Search</div>
-      <div class="ds-title">Check if a <em>domain</em><br>is available</div>
-      <div class="ds-sub">Type any domain name and check its availability across TLDs</div>
-    </div>
+<section id="models"><div class="wrap">
+  <h2>A catalog you can compare before you commit</h2>
+  <p class="sub">Browse by price, context length and live health. Switch a model in config, not in code.</p>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Model tier</th><th>Best for</th><th>Context</th><th>Per 1M tokens (in / out)</th><th>Health</th></tr></thead>
+    <tbody>
+      <tr><td>Lite</td><td>Summaries, tagging, extraction</td><td>128K</td><td>$0.10 / $0.40</td><td class="ok">Healthy</td></tr>
+      <tr><td>Standard</td><td>Chat, drafting, everyday coding</td><td>200K</td><td>$1.00 / $4.00</td><td class="ok">Healthy</td></tr>
+      <tr><td>Frontier</td><td>Hard reasoning, large refactors</td><td>1M</td><td>$8.00 / $32.00</td><td class="dg">Degraded, fallback active</td></tr>
+      <tr><td>Embeddings</td><td>Search and retrieval</td><td>8K</td><td>$0.10 / –</td><td class="ok">Healthy</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
 
-    <div class="ds-searchcard">
-      <input id="ds-input" class="ds-input" type="text" placeholder="e.g. spiceroute" onkeydown="if(event.key==='Enter')dsCheck()">
-      <button class="ds-check-btn" onclick="dsCheck()">Check Availability</button>
-    </div>
+<section id="control"><div class="wrap">
+  <h2>Every team gets a budget. At the cap, requests stop.</h2>
+  <p class="sub">Create keys per team or app, set monthly limits and rate limits, and see who spent what. Nothing runs up a bill while you sleep.</p>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Key</th><th>Team</th><th>Spend this month</th><th>Usage</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>support-bot</td><td>Support</td><td>$420 of $1,000</td><td><div class="bar"><i style="width:42%"></i></div></td><td class="ok">Active</td></tr>
+      <tr><td>data-notebooks</td><td>Data science</td><td>$1,830 of $2,000</td><td><div class="bar"><i class="hot" style="width:91%"></i></div></td><td class="dg">Alert sent at 80%</td></tr>
+      <tr><td>ci-evals</td><td>Platform</td><td>$250 of $250</td><td><div class="bar"><i class="hot" style="width:100%"></i></div></td><td class="dg">Paused at cap</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
 
-    <div class="ds-tld-row" id="dsTldRow">
-      <div class="ds-tld-chip active" onclick="dsToggleTld(this)">.com</div>
-      <div class="ds-tld-chip" onclick="dsToggleTld(this)">.in</div>
-      <div class="ds-tld-chip" onclick="dsToggleTld(this)">.co.in</div>
-      <div class="ds-tld-chip" onclick="dsToggleTld(this)">.net</div>
-      <div class="ds-tld-chip" onclick="dsToggleTld(this)">.org</div>
-      <div class="ds-tld-chip active" onclick="dsToggleTld(this)">.io</div>
-      <div class="ds-tld-chip" onclick="dsToggleTld(this)">.co</div>
-      <div class="ds-tld-chip" onclick="dsToggleTld(this)">.ai</div>
-      <div class="ds-tld-chip" onclick="dsToggleTld(this)">.app</div>
-      <div class="ds-tld-chip" onclick="dsToggleTld(this)">.shop</div>
-      <div class="ds-tld-chip" onclick="dsToggleTld(this)">.store</div>
-      <div class="ds-tld-chip" onclick="dsToggleTld(this)">.online</div>
-      <div class="ds-tld-chip" onclick="dsToggleTld(this)">.xyz</div>
-      <div class="ds-tld-chip" onclick="dsToggleTld(this)">.tech</div>
-      <div class="ds-tld-chip" onclick="dsToggleTld(this)">.site</div>
-      <div class="ds-tld-chip" onclick="dsToggleTld(this)">.tv</div>
-    </div>
+<section id="selfhost"><div class="wrap">
+  <h2>Hosted when you want speed. Self-hosted when you need control.</h2>
+  <p class="sub">Use the managed cloud with nothing to deploy, or run the same gateway in your own cloud or fully offline, with your own Postgres and Redis. Prompts only go to providers you choose.</p>
+  <pre>docker run -p 4000:4000 tokenmind/gateway:latest</pre>
+</div></section>
 
-    <div id="dsResults">
-      <div class="ds-empty">Enter a domain name above to check availability</div>
-    </div>
+<section id="pricing"><div class="wrap">
+  <h2>Pay for tokens. Not for the gateway.</h2>
+  <p class="sub">Provider prices pass through with no markup on usage. Illustrative plans.</p>
+  <div class="plans">
+    <div class="plan"><h3>Cloud</h3><div class="price">Pay as you go</div><a class="btn" href="#start">Get a free key</a><ul><li>All models, one bill</li><li>Auto routing and fallbacks</li><li>Free models with daily limits</li></ul></div>
+    <div class="plan pick"><h3>Self-host</h3><div class="price">Free</div><a class="btn main" href="#selfhost">Run it yourself</a><ul><li>Open-source gateway</li><li>Keys, budgets, teams</li><li>Works air-gapped</li></ul></div>
+    <div class="plan"><h3>Enterprise</h3><div class="price">Talk to us</div><a class="btn" href="#start">Contact sales</a><ul><li>SSO, audit logs, SLA</li><li>In-region routing</li><li>Dedicated support channel</li></ul></div>
   </div>
-</div>
+</div></section>
 
-<!-- RESULTS PAGE -->
-<div id="resultsPage">
-  <div class="rp-nav">
-    <button class="rp-back" onclick="goHome()">← Back</button>
-    <div class="rp-title" id="rpTitle">Results</div>
-    <div class="rp-count" id="rpCount">Loading...</div>
+<section><div class="wrap">
+  <h2>Questions</h2>
+  <div style="margin-top:24px">
+    <details><summary>How does auto routing decide?</summary><p>It scores each prompt for difficulty from its length, task type and context, then picks the cheapest model tier likely to answer well. You can set a minimum tier per key.</p></details>
+    <details><summary>Can I still choose a specific model?</summary><p>Yes. Pass any model name and TokenMind sends it there, falling back only if you allow it.</p></details>
+    <details><summary>Is this a real service?</summary><p>No. This page is a concept design for TokenMind, built from ideas in LLM gateways and model marketplaces. The numbers on it are examples.</p></details>
   </div>
-  <div class="rp-saved-wrap">
-    <div class="rp-saved-box" id="rpSavedBox">
-      <div class="rp-saved-hd">
-        <div class="rp-saved-hd-left">Saved Domains <span class="saved-cnt" id="savedCnt">0</span></div>
-        <div class="rp-saved-btns">
-          <button class="rp-saved-copy" onclick="copyAllSaved()">Copy All</button>
-          <button class="rp-saved-clear" onclick="clearAllLiked()">Clear All</button>
-        </div>
-      </div>
-      <div class="rp-saved-list" id="rpSavedList"></div>
-    </div>
-  </div>
-  <div class="rp-grid-wrap">
-    <div class="rp-res-label" id="rpResLabel"></div>
-    <div class="logo-grid" id="rpGrid"></div>
-  </div>
-</div>
+</div></section>
 
-<div class="copy-toast" id="copyToast">Copied!</div>
+<div class="wrap"><footer><span>© 2026 TokenMind. Concept design.</span><span>Docs · Status · GitHub</span></footer></div>
 
 <script>
-const DEBUG_NAME_GENERATION=true;
-function debugNameGeneration(label, value){
-  if(DEBUG_NAME_GENERATION) console.log(`[OrbitoLabs debug] ${label}:`, value);
-}
-let liked=JSON.parse(localStorage.getItem('o7_liked')||'[]');
-const CS=15;
-const BATCH_SIZE=100;
-const MAX_NAMES=500;
-
-let currentPrompt='';
-let currentSize='';
-let allDomains=[];
-let isLoadingMore=false;
-let reachedMax=false;
-let scrollHandlerAttached=false;
-
-/* ===== PAGE NAV ===== */
-function openResults(){
-  document.getElementById('homePage').style.display='none';
-  document.getElementById('formPage').classList.remove('open');
-  const rp=document.getElementById('resultsPage');
-  rp.classList.add('open');rp.scrollTop=0;
-}
-function goHome(){
-  document.getElementById('homePage').style.display='block';
-  document.getElementById('resultsPage').classList.remove('open');
-  document.getElementById('formPage').classList.remove('open');
-  document.getElementById('domainSearchPage').classList.remove('open');
-}
-function openForm(){
-  document.getElementById('homePage').style.display='none';
-  document.getElementById('formPage').classList.add('open');
-  document.getElementById('formPage').scrollTop=0;
-}
-function closeForm(){
-  document.getElementById('homePage').style.display='block';
-  document.getElementById('formPage').classList.remove('open');
-}
-function openDomainSearch(){
-  document.getElementById('homePage').style.display='none';
-  document.getElementById('domainSearchPage').classList.add('open');
-  document.getElementById('domainSearchPage').scrollTop=0;
-}
-function closeDomainSearch(){
-  document.getElementById('homePage').style.display='block';
-  document.getElementById('domainSearchPage').classList.remove('open');
-}
-function dsToggleTld(el){
-  el.classList.toggle('active');
-}
-
-/* ===== CHIPS ===== */
-function toggleChip(el,group){
-  if(group==='size'){
-    document.querySelectorAll('.size-chip').forEach(c=>c.classList.remove('active'));
-  }
-  el.classList.toggle('active');
-}
-
-/* ===== TOAST ===== */
-function showToast(msg){
-  const t=document.getElementById('copyToast');
-  t.textContent=msg;t.classList.add('show');
-  setTimeout(()=>t.classList.remove('show'),2000);
-}
-
-/* ===== LIKED ===== */
-function saveLiked(){localStorage.setItem('o7_liked',JSON.stringify(liked));renderSaved()}
-function renderSaved(){
-  const box=document.getElementById('rpSavedBox');
-  const list=document.getElementById('rpSavedList');
-  const cnt=document.getElementById('savedCnt');
-  if(!liked.length){box.classList.remove('show');return}
-  box.classList.add('show');
-  if(cnt)cnt.textContent=liked.length;
-  list.innerHTML=liked.map(d=>`<div class="rp-saved-pill"><span>${d}</span><button onclick="removeLiked('${d.replace(/'/g,"\\'")}')">×</button></div>`).join('');
-}
-function removeLiked(d){
-  liked=liked.filter(x=>x!==d);saveLiked();
-  document.querySelectorAll('.lc-like').forEach(b=>{if(b.dataset.domain===d){b.classList.remove('liked');b.innerHTML='♡'}});
-}
-function clearAllLiked(){
-  liked=[];saveLiked();
-  document.querySelectorAll('.lc-like').forEach(b=>{b.classList.remove('liked');b.innerHTML='♡'});
-}
-function copyAllSaved(){
-  if(!liked.length)return;
-  navigator.clipboard.writeText(liked.join('\n')).then(()=>showToast(liked.length+' domains copied!'));
-}
-function toggleLike(domain,btn){
-  if(liked.includes(domain)){liked=liked.filter(x=>x!==domain);btn.classList.remove('liked');btn.innerHTML='♡'}
-  else{liked.push(domain);btn.classList.add('liked');btn.innerHTML='♥';showToast('Saved: '+domain)}
-  saveLiked();
-}
-
-/* ===== CARD CLICK (show buy/check overlay) ===== */
-function activateCard(card){
-  document.querySelectorAll('.lc.active').forEach(c=>{if(c!==card)c.classList.remove('active')});
-  card.classList.toggle('active');
-}
-document.addEventListener('click',function(e){
-  if(!e.target.closest('.lc')){
-    document.querySelectorAll('.lc.active').forEach(c=>c.classList.remove('active'));
-  }
-});
-
-/* ===== Helper: strip TLD for display ===== */
-function nameOnly(domain){
-  return domain.replace(/\.(com|in|co\.in|ai|tv|org|net|io)$/i,'');
-}
-function isDotCom(domain){
-  return /\.com$/i.test(domain);
-}
-
-/* ===== LOADER ===== */
-const loadingWords=[
-  ['Analyzing','Industry','Brainstorming','Domains'],
-  ['Generating','Creative','Brandable','Names'],
-  ['AI Working','Processing','Crafting','Ideas'],
+var P={lite:{n:'Lite',p:.25},std:{n:'Standard',p:2.5},fr:{n:'Frontier',p:20}};
+var SAMPLES=[
+ ['Summarize an email','Summarize this email thread in three bullet points.'],
+ ['Draft a reply','Write a polite reply to a customer asking for a refund on a late order.'],
+ ['Fix a bug','Debug this stack trace and refactor the payment module so retries are idempotent.'],
+ ['Hard proof','Prove that the algorithm is optimal, analyze its complexity and design a distributed version.']
 ];
-function showLoader(){
-  const wordSet=loadingWords[Math.floor(Math.random()*loadingWords.length)];
-  const wordsHTML=wordSet.map((w,i)=>`<div class="ai-word" style="animation-delay:${i*0.15}s">${w}</div>`).join('');
-  return`<div class="ai-loader">
-    <div class="ai-orb"></div>
-    <div class="ai-loader-text">
-      <div class="ai-loader-title">OrbitoLabs AI is working...</div>
-      <div class="ai-loader-sub">Generating brand names for you</div>
-      <div class="ai-words">${wordsHTML}</div>
-    </div>
-    <div class="ai-progress"><div class="ai-progress-bar"></div></div>
-  </div>`;
+var chips=document.getElementById('chips'),ta=document.getElementById('prompt');
+SAMPLES.forEach(function(s){var b=document.createElement('button');b.className='chip';b.type='button';b.textContent=s[0];b.onclick=function(){ta.value=s[1];run()};chips.appendChild(b)});
+function score(t){
+  var s=Math.min(t.length/260,.35);
+  var hard=/prove|analy[sz]e|architect|design|optimi[sz]e|distributed|refactor|debug|theorem|complexity/gi;
+  var easy=/summari[sz]e|tag|extract|translate|classify|list/gi;
+  s+=Math.min((t.match(hard)||[]).length*.22,.65);
+  s-=Math.min((t.match(easy)||[]).length*.12,.2);
+  return Math.max(.06,Math.min(s,1));
 }
-
-/* ===== QUICK GENERATE (home search) ===== */
-function quickGo(){
-  const biz=document.getElementById('bi').value.trim();
-  debugNameGeneration('quick input', {biz});
-  if(!biz)return;
-  generateNames(biz,'',biz);
+function fmt(n){return '$'+(n<10?n.toFixed(2):Math.round(n).toLocaleString('en-US'))}
+function run(){
+  var t=ta.value,s=score(t),k=s<.3?'lite':s<.62?'std':'fr';
+  var tokens=1500+Math.round(s*3500);
+  var routed=tokens/1e6*P[k].p*1000,flag=tokens/1e6*P.fr.p*1000;
+  document.getElementById('m').style.width=Math.round(s*100)+'%';
+  document.getElementById('why').textContent='Difficulty '+Math.round(s*100)+' out of 100, about '+tokens.toLocaleString('en-US')+' tokens per request.';
+  document.getElementById('tier').textContent=P[k].n;
+  document.getElementById('cost').textContent=fmt(routed)+' per 1,000 requests';
+  document.getElementById('flag').textContent=fmt(flag);
+  var pct=Math.round((1-routed/flag)*100);
+  document.getElementById('save').textContent=pct>0?('You save '+pct+'% with routing'):'Same cost: this prompt needs it';
 }
-
-/* ===== REAL DNS-BASED AVAILABILITY CHECK (free, no API key, CORS allowed) =====
-   Logic: query Google's public DNS-over-HTTPS for NS records.
-   - If NS records exist -> domain is registered (taken)
-   - If NXDOMAIN / no records -> domain is likely available
-   This is a real DNS check, not a guess, but not 100% same as registry WHOIS
-   (rare case: registered domain with no DNS configured will show as available). */
-async function dnsCheckAvailable(domain){
-  try{
-    const r=await fetch(`https://dns.google/resolve?name=${encodeURIComponent(domain)}&type=NS`);
-    const d=await r.json();
-    // Status 3 = NXDOMAIN (domain doesn't exist) -> likely available
-    // Status 0 with Answer records -> domain exists -> taken
-    if(d.Status===3) return true;
-    if(d.Answer && d.Answer.length>0) return false;
-    return true; // no NS records found -> treat as likely available
-  }catch(e){
-    return null; // unknown, couldn't check
-  }
-}
-
-async function dnsCheckBatch(domains){
-  const results=await Promise.all(domains.map(async d=>{
-    const avail=await dnsCheckAvailable(d);
-    return avail===null ? true : avail; // default to available if check failed
-  }));
-  return results;
-}
-let dsAllSuggestions=[];
-let dsLoadingMore=false;
-let dsReachedMax=false;
-let dsScrollAttached=false;
-
-async function dsCheck(){
-  const raw=document.getElementById('ds-input').value.trim().toLowerCase();
-  const tlds=[...document.querySelectorAll('.ds-tld-chip.active')].map(c=>c.textContent.trim());
-  if(!tlds.length){showToast('Please select at least one TLD');return}
-
-  if(!raw){
-    // No name entered: show 100 brandable suggestions, infinite scroll to 500
-    dsAllSuggestions=[];
-    dsReachedMax=false;
-    const resBox=document.getElementById('dsResults');
-    resBox.innerHTML='<div class="ai-loader" style="padding:50px 20px"><div class="ai-orb"></div><div class="ai-loader-text"><div class="ai-loader-title">Generating suggestions...</div><div class="ai-loader-sub">Finding brandable names for you</div></div></div>';
-    const batch=await dsFetchSuggestionBatch(tlds,0);
-    if(!batch){
-      resBox.innerHTML='<div class="ds-empty" style="color:#c23b2e">Something went wrong. Please try again.</div>';
-      return;
-    }
-    dsAllSuggestions=batch;
-    resBox.innerHTML=`<div class="ds-results" id="dsResultsList">${dsAllSuggestions.map(x=>dsRenderRow(x)).join('')}</div><div id="dsLoadMoreSlot"></div>
-      <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);margin-top:14px;text-align:center">Real-time DNS check — confirm final price/availability on registrar</div>`;
-    dsAttachInfiniteScroll();
-    return;
-  }
-
-  const base=raw.replace(/\s+/g,'').replace(/\.(com|in|co\.in|net|org|io|co|ai|app|shop|store|online|xyz|tech|site|tv)$/,'');
-  const fullDomains=tlds.map(t=>base+t);
-
-  const resBox=document.getElementById('dsResults');
-  resBox.innerHTML='<div class="ai-loader" style="padding:50px 20px"><div class="ai-orb"></div><div class="ai-loader-text"><div class="ai-loader-title">Checking...</div><div class="ai-loader-sub">Checking '+tlds.length+' domains via DNS</div></div></div>';
-
-  try{
-    const availFlags=await dnsCheckBatch(fullDomains);
-    const results=fullDomains.map((dom,i)=>({domain:dom,likely_available:availFlags[i]}));
-    resBox.innerHTML=`<div class="ds-results">${results.map(x=>dsRenderRow(x)).join('')}</div>
-      <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);margin-top:14px;text-align:center">Real-time DNS check — confirm final price/availability on registrar</div>`;
-  }catch(e){
-    resBox.innerHTML='<div class="ds-empty" style="color:#c23b2e">Something went wrong. Please try again.</div>';
-    console.error(e);
-  }
-}
-
-function dsRenderRow(x){
-  return `<div class="ds-result-row">
-    <div class="ds-result-domain">${nameOnly(x.domain)}</div>
-    <div class="ds-result-status">
-      <span class="ds-status-pill ${x.likely_available?'av':'un'}">${(isDotCom(x.domain)&&x.likely_available)?'<span class="ds-status-dot"></span>':''}${x.likely_available?'Likely Available':'Possibly Taken'}</span>
-      <a class="ds-result-buy" href="https://www.namecheap.com/domains/registration/results/?domain=${encodeURIComponent(x.domain)}" target="_blank">Buy Now</a>
-    </div>
-  </div>`;
-}
-
-async function dsFetchSuggestionBatch(tlds,existingCount){
-  const avoidList = dsAllSuggestions.map(d=>nameOnly(d.domain)).slice(-60);
-  const avoidRule = avoidList.length ? `Avoid repeating these: ${avoidList.join(', ')}. Mix in extra words/syllables for fresh variations.` : '';
-  const fullPrompt=`You are OrbitoLabs, a fast domain branding AI. Generate exactly 50 unique short, brandable, general-purpose startup domain names (not tied to any specific business).
-${avoidRule}
-Use only these TLDs in rotation: ${tlds.join(', ')}.
-Rules: short, catchy, easy to spell, no duplicates.
-Respond ONLY raw JSON array, no markdown, no backticks:
-[{"domain":"x.com"}]
-Exactly 50 entries required.`;
-  try{
-    const r=await fetch('/api/generate-names',{
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({prompt:fullPrompt})
-    });
-    const d=await r.json();
-    debugNameGeneration('domain search API response', {ok:r.ok, status:r.status, response:d});
-    if(!r.ok || d.error){
-      throw new Error(d.error || `API request failed with status ${r.status}`);
-    }
-    const raw=(d.text||'').replace(/```json|```/g,'').trim();
-    if(!raw){
-      throw new Error('API response did not include suggestion text');
-    }
-    const parsed=JSON.parse(raw);
-    // run real DNS check on all generated names
-    const availFlags=await dnsCheckBatch(parsed.map(x=>x.domain));
-    return parsed.map((x,i)=>({domain:x.domain,likely_available:availFlags[i]}));
-  }catch(e){
-    console.error(e);
-    return null;
-  }
-}
-
-function dsAttachInfiniteScroll(){
-  if(dsScrollAttached)return;
-  dsScrollAttached=true;
-  const dsPage=document.getElementById('domainSearchPage');
-  dsPage.addEventListener('scroll',function(){
-    if(dsLoadingMore||dsReachedMax)return;
-    if(dsAllSuggestions.length>=MAX_NAMES){dsReachedMax=true;return}
-    const nearBottom = dsPage.scrollTop + dsPage.clientHeight >= dsPage.scrollHeight - 200;
-    if(nearBottom) dsLoadMore();
-  });
-}
-
-async function dsLoadMore(){
-  if(dsLoadingMore||dsReachedMax)return;
-  if(dsAllSuggestions.length>=MAX_NAMES){dsReachedMax=true;return}
-  dsLoadingMore=true;
-  const slot=document.getElementById('dsLoadMoreSlot');
-  if(slot)slot.innerHTML='<div class="rp-loadmore"><div class="ai-orb"></div><div class="rp-loadmore-text">Loading more names...</div></div>';
-
-  const tlds=[...document.querySelectorAll('.ds-tld-chip.active')].map(c=>c.textContent.trim());
-  const batch=await dsFetchSuggestionBatch(tlds,dsAllSuggestions.length);
-  dsLoadingMore=false;
-  if(!batch){
-    if(slot)slot.innerHTML='<div class="rp-done-text">Could not load more — scroll to retry</div>';
-    return;
-  }
-  let newOnes=batch.filter(b=>!dsAllSuggestions.some(a=>nameOnly(a.domain).toLowerCase()===nameOnly(b.domain).toLowerCase()));
-  let remaining=MAX_NAMES-dsAllSuggestions.length;
-  if(newOnes.length>remaining)newOnes=newOnes.slice(0,remaining);
-  dsAllSuggestions=dsAllSuggestions.concat(newOnes);
-  const list=document.getElementById('dsResultsList');
-  if(list)list.insertAdjacentHTML('beforeend',newOnes.map(x=>dsRenderRow(x)).join(''));
-  if(dsAllSuggestions.length>=MAX_NAMES){
-    dsReachedMax=true;
-    if(slot)slot.innerHTML='<div class="rp-done-text">All 500 names loaded</div>';
-  }else if(slot){
-    slot.innerHTML='';
-  }
-}
-
-/* ===== FORM GENERATE ===== */
-function formGo(){
-  const names=document.getElementById('fp-names').value.trim();
-  const desc=document.getElementById('fp-desc').value.trim();
-  const ind=[...document.querySelectorAll('.ind-chip.active')].map(c=>c.textContent.trim()).join(', ');
-  const size=[...document.querySelectorAll('.size-chip.active')].map(c=>c.childNodes[0].textContent.trim()).join('');
-
-  // At least one field required
-  if(!names && !desc && !ind){
-    showToast('Please fill in at least one field!'); return;
-  }
-
-  let prompt='';
-  if(names) prompt+=`Business name ideas: ${names}. `;
-  if(desc)  prompt+=`Business description: ${desc}. `;
-  if(ind)   prompt+=`Industry: ${ind}. `;
-  if(size)  prompt+=`Domain length preference: ${size}. `;
-
-  const label=names||desc||ind||'Your Business';
-  debugNameGeneration('form values', {names, desc, ind, size, prompt, label});
-  generateNames(prompt, size, label);
-}
-
-/* ===== CORE GENERATE (first batch) ===== */
-async function generateNames(prompt, size, label){
-  debugNameGeneration('generateNames called', {prompt, size, label});
-  currentPrompt=prompt;
-  currentSize=size;
-  allDomains=[];
-  reachedMax=false;
-
-  document.getElementById('rpTitle').textContent='"'+label.substring(0,40)+'"';
-  document.getElementById('rpCount').textContent='Loading...';
-  document.getElementById('rpResLabel').textContent='';
-  document.getElementById('rpGrid').innerHTML=showLoader();
-  openResults();
-  renderSaved();
-
-  const batch=await fetchBatch(prompt,size,0);
-  debugNameGeneration('generated names array', batch);
-  // first batch now uses 2 parallel 50-name calls under the hood for speed
-  if(batch===null){
-    document.getElementById('rpGrid').innerHTML='<div style="text-align:center;padding:60px 20px;grid-column:1/-1"><div style="font-family:\'Space Grotesk\',sans-serif;font-size:16px;color:#c23b2e;font-weight:600">Something went wrong. Please try again.</div></div>';
-    return;
-  }
-  allDomains=batch;
-  document.getElementById('rpCount').textContent=allDomains.length+' names';
-  document.getElementById('rpResLabel').textContent=allDomains.length+' brand names generated';
-  document.getElementById('rpGrid').innerHTML=allDomains.map((x,i)=>renderCard(x,i)).join('')+renderLoadMoreSlot();
-  debugNameGeneration('rendered results', {count: allDomains.length, gridChildren: document.getElementById('rpGrid').children.length});
-  renderSaved();
-  attachInfiniteScroll();
-}
-
-/* ===== FETCH ONE BATCH FROM GROQ (split into 2 parallel calls of 50 for speed) ===== */
-async function fetchHalfBatch(prompt,size,count,recentAvoid,batchLabel='batch'){
-  const sizeRule = size==='Short'?'Prefer short domains (4-6 characters without TLD).':
-                   size==='Medium'?'Prefer medium domains (7-10 characters without TLD).':'';
-
-  const avoidRule = recentAvoid && recentAvoid.length ? `Avoid these recent names: ${recentAvoid.join(', ')}. If you run out of fresh keyword ideas, mix in 1-2 extra words/syllables to create new variations instead of repeating.` : '';
-
-  const fullPrompt=`You are OrbitoLabs, a fast domain branding AI. Generate exactly ${count} unique creative brandable domain names for: "${prompt}".
-Include names that contain the main keyword(s) from the business description, mixed with short portmanteau/brandable names.
-${sizeRule}
-${avoidRule}
-TLD: mix of .com .in .co.in .ai .tv
-Rules: short, memorable, no duplicates. If a keyword-only name is unavailable as an idea, blend it with another short word instead. Variation set: ${batchLabel}.
-First 4: top:true, rest top:false. likely_available:true if made-up word, false if common phrase.
-Respond ONLY raw JSON array, no markdown, no backticks, no extra text:
-[{"domain":"x.com","reason":"why","top":true,"likely_available":true}]
-Exactly ${count} entries required.`;
-
-  const r=await fetch('/api/generate-names',{
-    method:'POST',
-    headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({prompt:fullPrompt})
-  });
-  const d=await r.json();
-  debugNameGeneration('API response', {ok:r.ok, status:r.status, batchLabel, response:d});
-  if(!r.ok || d.error){
-    throw new Error(d.error || `API request failed with status ${r.status}`);
-  }
-  const raw=(d.text||'').replace(/```json|```/g,'').trim();
-  if(!raw){
-    throw new Error('API response did not include generated names text');
-  }
-  return JSON.parse(raw);
-}
-
-async function fetchBatch(prompt,size,existingCount){
-  try{
-    const recentAvoid=allDomains.map(d=>nameOnly(d.domain)).slice(-60);
-    const [a,b]=await Promise.all([
-      fetchHalfBatch(prompt,size,50,recentAvoid,'A'),
-      fetchHalfBatch(prompt,size,50,recentAvoid,'B')
-    ]);
-    return a.concat(b);
-  }catch(e){
-    console.error(e);
-    return null;
-  }
-}
-
-/* ===== RENDER ONE CARD ===== */
-function renderCard(x,i){
-  const iL=liked.includes(x.domain);
-  const safe=x.domain.replace(/\\/g,'\\\\').replace(/'/g,"\\'");
-  const dotCom = isDotCom(x.domain);
-  const dotComAvail = dotCom && x.likely_available;
-  const availDotHTML = dotComAvail
-    ? `<div class="lc-avail av" title="Likely available (.com)"></div>`
-    : '';
-  return`<div class="lc cs-${i%CS}" onclick="activateCard(this)" title="${(x.reason||'').replace(/"/g,'&quot;')}" style="animation-delay:${Math.min((i%100)*.02,1)}s">
-    ${x.top?'<div class="lc-top-badge">Top</div>':''}
-    ${availDotHTML}
-    <div class="lc-name">${nameOnly(x.domain)}</div>
-    <button class="lc-like${iL?' liked':''}" data-domain="${x.domain}" onclick="event.stopPropagation();toggleLike('${safe}',this)">${iL?'♥':'♡'}</button>
-    <div class="lc-overlay">
-      <a class="lov-buy" href="https://www.namecheap.com/domains/registration/results/?domain=${encodeURIComponent(x.domain)}" target="_blank">Buy Now</a>
-      <a class="lov-chk" href="https://www.godaddy.com/domainsearch/find?checkAvail=1&domainToCheck=${encodeURIComponent(x.domain)}" target="_blank">Check</a>
-    </div>
-  </div>`;
-}
-
-function renderLoadMoreSlot(){
-  if(allDomains.length>=MAX_NAMES){
-    return '<div class="rp-done-text" id="rpLoadMoreSlot">All 500 names loaded</div>';
-  }
-  return '<div id="rpLoadMoreSlot"></div>';
-}
-
-/* ===== INFINITE SCROLL ===== */
-function attachInfiniteScroll(){
-  if(scrollHandlerAttached)return;
-  scrollHandlerAttached=true;
-  const rp=document.getElementById('resultsPage');
-  rp.addEventListener('scroll',function(){
-    if(isLoadingMore||reachedMax)return;
-    if(allDomains.length>=MAX_NAMES){reachedMax=true;return}
-    const nearBottom = rp.scrollTop + rp.clientHeight >= rp.scrollHeight - 200;
-    if(nearBottom){
-      loadMoreNames();
-    }
-  });
-}
-
-async function loadMoreNames(){
-  if(isLoadingMore||reachedMax)return;
-  if(allDomains.length>=MAX_NAMES){reachedMax=true;return}
-  isLoadingMore=true;
-
-  const slot=document.getElementById('rpLoadMoreSlot');
-  if(slot){
-    slot.outerHTML='<div class="rp-loadmore" id="rpLoadMoreSlot"><div class="ai-orb"></div><div class="rp-loadmore-text">Loading more names...</div></div>';
-  }
-
-  const batch=await fetchBatch(currentPrompt,currentSize,allDomains.length);
-  isLoadingMore=false;
-
-  if(!batch){
-    const s2=document.getElementById('rpLoadMoreSlot');
-    if(s2)s2.outerHTML='<div class="rp-done-text" id="rpLoadMoreSlot">Could not load more — scroll to retry</div>';
-    return;
-  }
-
-  let newOnes=batch.filter(b=>!allDomains.some(a=>nameOnly(a.domain).toLowerCase()===nameOnly(b.domain).toLowerCase()));
-  let remaining = MAX_NAMES - allDomains.length;
-  if(newOnes.length>remaining) newOnes=newOnes.slice(0,remaining);
-
-  const startIdx=allDomains.length;
-  allDomains=allDomains.concat(newOnes);
-
-  const newCardsHTML=newOnes.map((x,j)=>renderCard(x,startIdx+j)).join('');
-  const s3=document.getElementById('rpLoadMoreSlot');
-  if(s3){
-    s3.insertAdjacentHTML('beforebegin',newCardsHTML);
-    s3.outerHTML=renderLoadMoreSlot();
-  }
-
-  document.getElementById('rpCount').textContent=allDomains.length+' names';
-  document.getElementById('rpResLabel').textContent=allDomains.length+' brand names generated';
-
-  if(allDomains.length>=MAX_NAMES){reachedMax=true;}
-  renderSaved();
-}
+ta.addEventListener('input',run);run();
 </script>
 </body>
 </html>
